@@ -1,3 +1,6 @@
-// This file is kept for compatibility but no longer used
-// All database operations now use the local storage implementation
-export const supabase = null
+import { createClient } from '@supabase/supabase-js'
+
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || 'https://placeholder.supabase.co'
+const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY || 'placeholder-key'
+
+export const supabase = createClient(supabaseUrl, supabaseKey)
