@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react'
+import { Bell, Download, Save, Settings as SettingsIcon, Trash2, User } from 'lucide-react'
+import React, { useEffect, useState } from 'react'
 import { useAuth } from '../contexts/AuthContext'
-import { localDB, LocalAuth } from '../lib/localdb'
-import { Settings as SettingsIcon, User, Download, Trash2, Save, Bell } from 'lucide-react'
+import { LocalAuth, localDB } from '../lib/localdb'
 
 interface Profile {
   full_name: string
@@ -115,7 +115,7 @@ export default function Settings() {
 
     try {
       await LocalAuth.deleteAccount(user.id)
-      
+
       alert('Account deleted successfully.')
     } catch (error) {
       console.error('Error deleting account:', error)
@@ -244,9 +244,9 @@ export default function Settings() {
           </div>
         </div>
 
-        <p className="text-sm text-gray-500 mt-4">
+        {/* <p className="text-sm text-gray-500 mt-4">
           Note: Notifications are currently for display purposes only. Implementation requires additional backend setup.
-        </p>
+        </p> */}
       </div>
 
       {/* Data Management */}
@@ -304,14 +304,14 @@ export default function Settings() {
       {/* App Information */}
       <div className="bg-white rounded-2xl p-8 shadow-lg border border-purple-100">
         <h2 className="text-2xl font-bold text-gray-800 mb-6">About AI Companion</h2>
-        
+
         <div className="space-y-4 text-gray-600">
           <p>
-            AI Companion is your personal emotional and productivity support system, 
-            designed to help you track your moods, achieve your goals, and maintain 
+            AI Companion is your personal emotional and productivity support system,
+            designed to help you track your moods, achieve your goals, and maintain
             mental wellness through journaling and AI-powered insights.
           </p>
-          
+
           <div className="grid grid-cols-2 gap-4 text-sm">
             <div>
               <strong className="text-gray-800">Version:</strong> 1.0.0
